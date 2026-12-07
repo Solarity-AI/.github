@@ -14,7 +14,7 @@
 
 ## SaaS products (early access)
 
-- [Engineering Max](https://engineeringmax.solarityai.com/): find and fix what keeps a mobile app out of the App Store
+- [Engineering Max](https://solarityai.com/platform/?utm_source=github&utm_medium=org-profile&utm_campaign=profile#engineering-max): find and fix what keeps a mobile app out of the App Store
 - [Management Max](https://managementmax.solarityai.com/): governed weekly metrics for mobile app companies
 - [Marketing Max](https://marketingmax.solarityai.com/): your next Reel, made from one that already worked
 

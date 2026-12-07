@@ -1,6 +1,6 @@
 # Security policy
 
-This policy applies to every Solarity-AI repository that doesn't have its own `SECURITY.md`. It also covers solarityai.com, the Solarity AI apps (Looks Max, IQ Max, Sleep Max, and Fitness Max, listed as Only Fitness), and the SaaS products (Engineering Max, Management Max, and Marketing Max).
+This policy applies to every Solarity-AI repository that doesn't have its own `SECURITY.md`. It also covers solarityai.com, the Solarity AI™ apps (Looks Max, IQ Max, Sleep Max, and Fitness Max, listed as Only Fitness), and the SaaS products (Engineering Max, Management Max, and Marketing Max).
 
 ## Reporting a vulnerability
 

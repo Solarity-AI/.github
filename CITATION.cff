@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Solarity AI organization profile and default community files"
+abstract: "The Solarity AI organization profile page and the default community files every Solarity-AI repository without its own copy uses."
+type: software
+authors:
+  - name: "Solarity AI LLC"
+    website: "https://solarityai.com"
+url: "https://solarityai.com"
+repository-code: "https://github.com/Solarity-AI/.github"

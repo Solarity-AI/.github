@@ -1,4 +1,5 @@
-<img src="solarity-sun-mark.png" alt="Solarity AI sun mark" width="72" height="72">
+<p align="center"><a href="https://solarityai.com"><img src="solarity-sun-mark.png" alt="Solarity AI" height="44"></a></p>
+<p align="center"><b>by <a href="https://solarityai.com">Solarity AI</a>™</b> · Always Better.</p>
 
 # Solarity AI
 
@@ -31,3 +32,8 @@
 - Website: [solarityai.com](https://solarityai.com/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
 - Careers: [solarityai.com/careers](https://solarityai.com/careers/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
 - Contact: [ata.turhan@solarityai.com](mailto:ata.turhan@solarityai.com)
+
+---
+
+Made by [Solarity AI](https://solarityai.com) · Always Better.
+© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](https://github.com/Solarity-AI/.github/blob/main/LICENSE).

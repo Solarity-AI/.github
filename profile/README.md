@@ -30,6 +30,7 @@
 ## Links
 
 - Website: [solarityai.com](https://solarityai.com/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
+- Changelog: [what shipped in our public repos, week by week](https://solarity-ai.github.io/changes/) (team members: [changelog.solarityai.com](https://changelog.solarityai.com) covers every repo)
 - Careers: [solarityai.com/careers](https://solarityai.com/careers/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
 - Contact: [hello@solarityai.com](mailto:hello@solarityai.com)
 

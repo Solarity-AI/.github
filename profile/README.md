@@ -31,7 +31,7 @@
 
 - Website: [solarityai.com](https://solarityai.com/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
 - Careers: [solarityai.com/careers](https://solarityai.com/careers/?utm_source=github&utm_medium=org-profile&utm_campaign=profile)
-- Contact: [ata.turhan@solarityai.com](mailto:ata.turhan@solarityai.com)
+- Contact: [hello@solarityai.com](mailto:hello@solarityai.com)
 
 ---
 

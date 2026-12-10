@@ -16,4 +16,4 @@ This applies to every Solarity-AI repository, issue, pull request and review, an
 
 ## Reporting
 
-Report anything that breaks this code to [ata.turhan@solarityai.com](mailto:ata.turhan@solarityai.com). Reports are handled confidentially, and the reporter is protected from retaliation. Breaking this code can lead to a warning, removal of content, or loss of access.
+Report anything that breaks this code to [hello@solarityai.com](mailto:hello@solarityai.com). Reports are handled confidentially, and the reporter is protected from retaliation. Breaking this code can lead to a warning, removal of content, or loss of access.

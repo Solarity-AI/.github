@@ -7,7 +7,7 @@ This policy applies to every Solarity-AI repository that doesn't have its own `S
 Please report security issues privately. **Don't open a public issue.**
 
 - **Preferred:** use **Report a vulnerability** on the affected repository's **Security** tab
-- **Email:** [ata.turhan@solarityai.com](mailto:ata.turhan@solarityai.com) with the subject `Security report`
+- **Email:** [hello@solarityai.com](mailto:hello@solarityai.com) with the subject `Security report`
 
 Include the affected product, URL, or file, the steps to reproduce, and the impact.
 

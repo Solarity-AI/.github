@@ -9,7 +9,7 @@ This page applies to every Solarity-AI repository that doesn't have its own `SUP
 - **An idea:** open an issue with the **Feature or improvement** form.
 - **A security problem:** don't open a public issue; follow the [security policy](SECURITY.md).
 - **Anything else** (press, partnerships, the apps or the SaaS products): email
-  [ata.turhan@solarityai.com](mailto:ata.turhan@solarityai.com) or visit [solarityai.com](https://solarityai.com/).
+  [hello@solarityai.com](mailto:hello@solarityai.com) or visit [solarityai.com](https://solarityai.com/).
 
 ## What to expect
 

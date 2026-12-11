@@ -3,9 +3,14 @@ Built and maintained by Solarity AI LLC (https://solarityai.com). © 2026 Solari
 
 # Rules for AI agents
 
-Verify: `python scripts/verify.py` (offline, needs PyYAML; expect `verify: ok`). It parses the issue forms, starter
-workflows and their `.properties.json`, checks relative Markdown links and runs the Solarity AI brand check (below).
-External links are checked only by CI.
+Verify: `python scripts/verify.py` (offline, from any folder, needs PyYAML and git; expect `verify: ok`). It parses the
+issue forms, starter workflows and their `.properties.json`, checks relative Markdown links, checks that every
+issue form a guide names in bold ("the Bug form") is one of the issue forms, and runs the Solarity AI brand check (below). External links
+are checked only by CI.
+
+Tests: `python -m unittest discover -s scripts -p "test_*.py"` (offline; expect `OK`). After editing the profile's
+tool list or renaming or publishing a repo: `python scripts/check_profile_repos.py` (online, no token; expect
+`profile repos: ok`). CI runs neither yet.
 
 The Solarity-AI organisation's default community files. Every repository without its own copy uses them, so a change
 here changes every such repository at once.
@@ -23,7 +28,9 @@ here changes every such repository at once.
 - `workflow-templates/`: org starter workflows offered on every repo's "New workflow" page (`node-ci.yml` calls the
   shared Node test job in `ci-platform` at `@v1`; each template needs a matching `.properties.json`).
 - `.github/workflows/links.yml`: checks the links in every Markdown file on pull requests (hosted runner, public repo).
-- `scripts/verify.py`: the offline check above.
+- `scripts/verify.py`: the offline check above; `scripts/test_verify.py`: its tests and the profile check's.
+- `scripts/check_profile_repos.py`: the online check that `profile/README.md` links every public tool repo by its
+  current name.
 - `profile/README.md`: the public organisation profile page; it is public, so no private repo names, people or numbers.
   Its first lines are the logo block (`profile/solarity-sun-mark.png`, the brand kit's sun mark) and its last lines the
   Solarity AI LLC footer.

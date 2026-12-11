@@ -20,11 +20,16 @@
 
 ## Free tools (public repos)
 
-- [ai-weekly-usage-widgets](https://github.com/Solarity-AI/ai-weekly-usage-widgets): see how much of your weekly Claude and Codex allowance is used, on the Windows taskbar or the macOS menu bar
+- [pantheon-ai-weekly-usage-widgets](https://github.com/Solarity-AI/pantheon-ai-weekly-usage-widgets): the weekly usage of every Claude, Codex and Antigravity account on your team, on the Windows taskbar
+- [hephaestus-machine-fleet-status-widget](https://github.com/Solarity-AI/hephaestus-machine-fleet-status-widget): the state of each of your computers at a glance on the Windows taskbar, with a detail card per machine
 - [system-stats-widget](https://github.com/Solarity-AI/system-stats-widget): temperature, CPU, memory and GPU at a glance on Windows, GNOME and macOS
 - [github-actions-monitor-widget](https://github.com/Solarity-AI/github-actions-monitor-widget): every running GitHub Actions job on the Windows taskbar, grouped by machine, plus the queue
 - [llm-iq-leaderboard](https://github.com/Solarity-AI/llm-iq-leaderboard): estimated IQ scores for the top closed and open-weight LLMs ([live site](https://solarity-ai.github.io/llm-iq-leaderboard/))
+- [llm-woke-leaderboard](https://github.com/Solarity-AI/llm-woke-leaderboard): political lean, double standards and unasked advocacy of AI chatbots, from published benchmarks with a public formula ([live site](https://solarity-ai.github.io/llm-woke-leaderboard/))
+- [llm-karen-leaderboard](https://github.com/Solarity-AI/llm-karen-leaderboard): AI chatbots ranked by refusals, lecturing and condescension ([live site](https://solarity-ai.github.io/llm-karen-leaderboard/))
+- [hermes-huggingface-to-google-drive](https://github.com/Solarity-AI/hermes-huggingface-to-google-drive): copy big open-weight AI models from Hugging Face straight into Google Drive on a free Google Cloud VM, no local disk ([site](https://hermes.solarityai.com))
 - [ai-chat-enter-for-newline](https://github.com/Solarity-AI/ai-chat-enter-for-newline): Enter adds a new line and Ctrl/⌘+Enter sends, in the Claude desktop app and AI chats in Chrome
+- [solarity-ai-academy](https://github.com/Solarity-AI/solarity-ai-academy): practical AI resources for software engineers, marketers and AI video creators, curated and summarized ([site](https://solarity-ai.github.io/solarity-ai-academy/))
 - [solarity-brand-and-press-kit](https://github.com/Solarity-AI/solarity-brand-and-press-kit): brand assets, press kit and one-pagers
 
 ## Links

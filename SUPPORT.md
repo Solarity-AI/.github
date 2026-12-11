@@ -5,7 +5,7 @@ This page applies to every Solarity-AI repository that doesn't have its own `SUP
 ## Where to ask
 
 - **A question about using a tool:** open an issue with the **Question** form on that repository.
-- **A bug:** open an issue with the **Bug report** form on that repository, with the steps to reproduce.
+- **A bug:** open an issue with the **Bug** form on that repository, with the steps to reproduce.
 - **An idea:** open an issue with the **Feature or improvement** form.
 - **A security problem:** don't open a public issue; follow the [security policy](SECURITY.md).
 - **Anything else** (press, partnerships, the apps or the SaaS products): email

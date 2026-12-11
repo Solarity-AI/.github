@@ -1,11 +1,27 @@
 # SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
 # SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 """Offline check for the org default files: YAML and JSON parse, each starter workflow has its properties file,
-every relative Markdown link points at a file that exists, and the Solarity AI brand check passes. Needs PyYAML.
-Exit 1 on any problem."""
+every relative Markdown link points at a file that exists, every issue form a guide names exists, and the Solarity AI
+brand check passes. Runs from any folder. Needs PyYAML and git. Exit 1 on any problem, 2 when a tool is missing."""
 import glob, json, os, re, struct, subprocess, sys
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    print("verify: needs PyYAML; install it with: python -m pip install pyyaml")
+    sys.exit(2)
+
+# Every path below is relative to the repository root, whatever folder the check is run from.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    git = subprocess.run(["git", "ls-files"], capture_output=True, text=True)
+except FileNotFoundError:
+    print("verify: needs git on PATH")
+    sys.exit(2)
+if git.returncode != 0:
+    print("verify: not a git checkout (git ls-files failed)")
+    sys.exit(2)
 
 bad = []
 for f in glob.glob("ISSUE_TEMPLATE/*.yml") + glob.glob("workflow-templates/*.yml") + glob.glob(".github/workflows/*.yml"):
@@ -30,6 +46,20 @@ for f in glob.glob("*.md") + glob.glob("profile/*.md"):
             continue
         if not os.path.exists(os.path.join(os.path.dirname(f), url.split("#")[0])):
             bad.append(f"{f}: {url} -> missing file")
+
+# Every issue form a guide names ("the **Bug** form") must be one of ISSUE_TEMPLATE's forms.
+forms = set()
+for f in glob.glob("ISSUE_TEMPLATE/*.yml"):
+    try:
+        data = yaml.safe_load(open(f, encoding="utf-8"))
+    except Exception:
+        continue
+    if isinstance(data, dict) and data.get("name"):
+        forms.add(str(data["name"]))
+for f in glob.glob("*.md") + glob.glob("profile/*.md"):
+    for name in re.findall(r"\*\*([^*]+)\*\* form\b", open(f, encoding="utf-8").read()):
+        if name not in forms:
+            bad.append(f"{f}: names a '{name}' issue form; the forms are {', '.join(sorted(forms)) or 'none'}")
 
 # Solarity AI brand check (issue #15).
 def read(f):
@@ -61,7 +91,7 @@ try:
 except OSError:
     bad.append("docs/assets/social-preview.png: missing")
 mark = "Solarity AI" + "\u00ae"
-for f in subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.splitlines():
+for f in git.stdout.splitlines():
     if f.endswith((".md", ".yml", ".yaml", ".json", ".cff", ".py")) or f == "LICENSE":
         if mark in read(f):
             bad.append(f"{f}: uses the registered mark sign; Solarity AI is a trademark (TM), not registered")

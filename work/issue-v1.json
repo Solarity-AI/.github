@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Work request",
+  "type": "object",
+  "required": ["schemaVersion", "summary"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "summary": {
+      "type": "object",
+      "required": ["what", "why", "doneWhen", "sizeRisk", "ownerDecision"],
+      "properties": {
+        "what": { "type": "string", "title": "What", "description": "<one observable outcome>" },
+        "why": { "type": "string", "title": "Why", "description": "<who benefits or what breaks>" },
+        "doneWhen": { "type": "string", "title": "Done when", "description": "<observable pass condition>" },
+        "sizeRisk": { "type": "string", "title": "Size / risk", "description": "<time range> / <low, medium or high>" },
+        "ownerDecision": { "type": "string", "title": "Owner decision", "description": "<none, or choice and deadline>" }
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "classification": { "type": "string", "title": "Classification", "default": "unknown | unknown | unknown | unknown" },
+        "context": { "type": "string", "title": "Context and links" },
+        "current": { "type": "string", "title": "Current" },
+        "expected": { "type": "string", "title": "Expected" },
+        "cause": { "type": "string", "title": "Cause or hypothesis" },
+        "files": { "type": "string", "title": "Files" },
+        "interfaces": { "type": "string", "title": "Interfaces" },
+        "constraints": { "type": "string", "title": "Constraints and rules" },
+        "acceptance": { "type": "string", "title": "Acceptance commands" },
+        "tests": { "type": "string", "title": "Test plan" },
+        "rollout": { "type": "string", "title": "Rollout" },
+        "rollback": { "type": "string", "title": "Rollback" },
+        "dependencies": { "type": "string", "title": "Dependencies" },
+        "evidence": { "type": "string", "title": "Evidence" },
+        "runRecord": { "type": "string", "title": "Run record", "default": "none yet" }
+      }
+    },
+    "kind": { "enum": ["Bug", "Feature", "Task", "Chore", "Plan", "Ops/Infra", "Research"] },
+    "risk": { "enum": ["low", "medium", "high"] },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "priority": { "enum": ["Urgent", "High", "Medium", "Low", "Later"] }
+  },
+  "stages": {
+    "intake": [],
+    "start": ["classification", "files", "constraints", "acceptance", "tests", "rollout", "rollback", "dependencies"],
+    "finish": ["evidence", "runRecord"]
+  },
+  "limits": { "words": 100, "characters": 700, "link": 80, "body": 65536 },
+  "runKeys": ["runId", "workId", "machine", "account", "model", "effort", "start", "end", "prs", "cost", "verdict", "checks", "proof", "next"]
+}

@@ -1,23 +1,50 @@
-## What changed
+Fixes #<n>
 
-<!-- 1-3 sentences. -->
+<!-- Use Refs instead of Fixes for partial delivery. Delete unused sections and instructions. -->
 
-Fixes #
+## What changes for the user
 
-<!-- Fixes, Closes or Resolves #<issue>: the issue closes when this merges. -->
+<1–2 plain sentences: what someone sees or can do now that they could not before>
 
-## How verified
+<!-- For bug fixes and bug reports only. Keep this table under What changes for the user. -->
 
-<!-- The command you ran (the repo's verify command from its AGENTS.md, or the 1 test file you touched) and its
-     result: paste the summary line. For a manual check, the steps and what you saw. -->
+| Question | Answer |
+|---|---|
+| What | <what broke> |
+| How | <how it happened> |
+| Why | <root cause> |
+| Where | <affected feature or location> |
+| When | <first seen and change that introduced it> |
+| Who | <responsible process or system> |
 
-```
-command:
-result:
-```
+## See it
 
-## Notes for the reviewer
+| Before | After |
+|---|---|
+| <screenshot or output> | <screenshot or output> |
 
-<!-- Risks, follow-ups, screenshots for visual changes. Delete if empty. -->
+<For changes without a screen, replace the table with 1 line saying why nothing visible changes>
 
-<!-- Mark the pull request as a draft to hold it back from Auto-merge, where a repository has it. -->
+## Risk
+
+**<low | medium | high>**: <1 reason> · Size: +<n> −<n> lines in <n> files
+
+| If it breaks you will see | Undo |
+|---|---|
+| <the symptom to watch for> | <revert this PR, or the exact step> |
+
+## Proof
+
+| Check | Result |
+|---|---|
+| <smallest test that covers the change> | ✅ <count> passed |
+| <test that failed before and passes now> | ✅ |
+| Live check after deploy | ⏳ <what will be checked, then post the result in a comment> |
+
+## Also in this PR
+
+- <each bundled small fix, 1 line; delete this part if none>
+
+## Not in this PR
+
+- <what was left out on purpose and where it is tracked; delete this part if none>

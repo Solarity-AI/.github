@@ -28,6 +28,7 @@ here changes every such repository at once.
 - `workflow-templates/`: org starter workflows offered on every repo's "New workflow" page (`node-ci.yml` calls the
   shared Node test job in `ci-platform` at `@v1`; each template needs a matching `.properties.json`).
 - `.github/workflows/links.yml`: checks the links in every Markdown file on pull requests (hosted runner, public repo).
+- `.github/workflows/verify.yml`: runs the offline check on a fresh checkout when a file that it reads changes.
 - `scripts/verify.py`: the offline check above; `scripts/test_verify.py`: its tests and the profile check's.
 - `scripts/check_profile_repos.py`: the online check that `profile/README.md` links every public tool repo by its
   current name.

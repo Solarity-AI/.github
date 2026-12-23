@@ -25,6 +25,7 @@ const body = renderBody(ticket, policy);
 const minute = body.split('### Agent')[0].trim();
 const check = (text, stage = 'start') => validate(parseBody(text), stage);
 const invalid = (text, stage) => assert.ok(check(text, stage).length > 0);
+const withContext = text => body.replace('- Context and links — unknown', '- Context and links — ' + text);
 const run = {
   runId: 'sample-001', workId: 'work-001', machine: 'example-device', account: 'example-owner',
   model: 'example-system', effort: 'high', start: '2001-01-01T01:00:00Z', end: '2001-01-01T01:05:00Z',
@@ -124,6 +125,46 @@ test('Fenced Agent details survive while extensions stay under Agent', () => {
   assert.equal(renderBody(parsed, policy), out);
   const unknown = body.replace('</details>', '- Other — <details>custom</details>\n\n</details>');
   assert.match(renderBody(parseBody(unknown), policy), /&lt;details&gt;custom/);
+});
+
+test('A line that starts with inline code hides no heading and no field after it', () => {
+  const context = 'Read the log.\n\n```npm test``` is green now.';
+  const parsed = parseBody(withContext(context));
+  assert.deepEqual(parsed.agent, { ...parseBody(body).agent, context });
+  assert.deepEqual(validate(parsed, 'start'), []);
+  assert.deepEqual(parseBody('```npm test``` is green now.\n\n' + body).summary, summary);
+});
+
+test('Details after a line that starts with inline code are accepted and still escaped', () => {
+  const inline = 'Read the log.\n```npm test``` is green now.\n### Agent\n- Files — not a field\n</details>\n@example-person';
+  for (const context of [inline, inline + '\n```text\n### Agent\n```']) {
+    const out = renderBody({ ...ticket, agent: { ...agent, context } }, policy);
+    assert.match(out, /green now\.\n\\### Agent\n\\- Files — not a field\n&lt;\/details&gt;\n&#64;example-person\n/);
+    assert.equal(parseBody(out).agent.files, agent.files);
+    assert.equal(renderBody(parseBody(out), policy), out);
+  }
+  assert.match(renderRun({ ...run, proof: '```npm test``` is green now.' }, policy), /- proof — ```npm test``` is green now\./);
+});
+
+test('A real fence still opens: with an info word, with more marks and with backticks after tildes', () => {
+  for (const [open, close] of [['```text', '```'], ['   `````', '``````'], ['~~~text ```sample``` ~~~', '~~~']]) {
+    const start = 'Run the sample\n' + open + '\n### Agent\n- Files — not a field\n';
+    const out = renderBody({ ...ticket, agent: { ...agent, acceptance: start + close } }, policy);
+    assert.equal(parseBody(out).agent.acceptance, start + close);
+    assert.equal(parseBody(out).agent.files, agent.files);
+    assert.throws(() => renderBody({ ...ticket, agent: { ...agent, acceptance: start } }, policy), /unclosed-fence/);
+  }
+});
+
+test('A line of 100000 backticks or tildes is read in under 1 s of processor time', () => {
+  const [ticks, tildes] = ['`', '~'].map(mark => mark.repeat(100000));
+  const before = process.cpuUsage();
+  for (const text of [ticks + 'x`', ticks + '\nsample\n' + ticks, tildes + 'x`\nsample\n' + tildes]) {
+    assert.equal(parseBody(withContext('Sample\n' + text)).agent.files, agent.files);
+    assert.ok(renderRun({ ...run, proof: 'Sample\n' + text }, policy).includes(text));
+  }
+  const { user, system } = process.cpuUsage(before);
+  assert.ok(user + system < 1e6, (user + system) / 1000 + ' ms');
 });
 
 test('Public comments use an alias and explicitly public evidence. Invalid visibility or unsafe payloads fail closed', () => {

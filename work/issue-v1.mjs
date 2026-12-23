@@ -20,6 +20,9 @@ const ghost = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-
 const noAnswer = s => !s || empty.test(s) || empty.test(s.replace(/[*_~\x60]/g, '').trim()) || /^(?:[-*+]\s*)?\[[ xX]?\]\s*$/.test(s) || /<[^>]*>|&lt;[^;]*&gt;/i.test(s);
 const bullet = /^ {0,3}[-*+]\s+(.+?)\s+—(?:[ \t]+(.*))?$/u;
 const heading = /^ {0,3}#{2,3}[ \t]+(1-minute|agent)(?:[ \t]+#+)?[ \t]*$/i;
+// Backticks with another backtick later on the line are inline code, not a fence. After tildes any text may follow.
+// The 1st \x60 in the lookahead keeps a long run from being read again at each shorter length.
+const fenceStart = /^ {0,3}(\x60{3,}(?!\x60|[^\n]*\x60)|~{3,})/;
 const fold = '<details>\n<summary>Specification, evidence and runs</summary>';
 const escapeHtml = s => s.replace(/&(?!(?:amp|lt|gt|#\d+);)/g, '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const decode = s => s.replace(/&(amp|lt|gt);/g, (_, key) => ({ amp: '&', lt: '<', gt: '>' })[key]);
@@ -38,7 +41,7 @@ function linesOf(text) {
       return entry;
     }
     if (!comment && /^(?: {4}|\t| {0,3}>)/.test(raw)) return entry;
-    const delimiter = !comment && /^ {0,3}(\x60{3,}|~{3,})/.exec(raw);
+    const delimiter = !comment && fenceStart.exec(raw);
     if (delimiter) {
       fence = delimiter[1];
       return entry;
@@ -249,7 +252,7 @@ function safeDetails(s) {
       if (new RegExp('^ {0,3}' + fence[0] + '{' + fence.length + ',}\\s*$').test(line)) fence = '';
       return line;
     }
-    const delimiter = /^ {0,3}(\x60{3,}|~{3,})/.exec(line);
+    const delimiter = fenceStart.exec(line);
     if (delimiter) { fence = delimiter[1]; return line; }
     return safeLine(line).replace(/^( {0,3})([#>*+-])(?=\s|#)/, '$1\\$2');
   });

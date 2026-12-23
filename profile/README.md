@@ -5,6 +5,13 @@
 
 **Building for human potential.** Solarity AI builds AI self-improvement apps and the tools that let its small team ship them fast. Dallas, Texas.
 
+<p align="center">
+  <picture>
+    <source media="(min-width: 1200px)" srcset="./assets/stats-card.svg">
+    <img src="./assets/stats-card-phone.svg" alt="Solarity AI in numbers: releases in the last 30 days, stars, followers, public repositories and main languages">
+  </picture>
+</p>
+
 ## Apps (iOS and Android)
 
 - [Looks Max](https://solarityai.com/apps/looks-max/?utm_source=github&utm_medium=org-profile&utm_campaign=profile): appearance and self-care
